@@ -1,5 +1,3 @@
-# API Specification
-
 Documentation tends to be a pain, but it's way worse to try working with an undocumented API. Once cloned, __don't abandon this section.__ You'll thank yourself later :)
 
 First revision details: 
