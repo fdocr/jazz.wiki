@@ -1,6 +1,6 @@
 Documentation tends to be a pain, but it's way worse to try working with an undocumented API. Once cloned, __don't abandon this section.__ You'll thank yourself later :)
 
-First revision details: 
+__First revision notes:__
 
 * Registration steps will be updated, it's obvious that leaving this endpoint open would be dumb.
 * On the first time usage you won't be able to register an admin role. You will need to remove the superuser authentication middleware on `PUT /users/:id` to update the first user's role for ADMIN access (remember to change it back)
@@ -31,7 +31,7 @@ First revision details:
 
 __Note:__ To assign roles use `PUT /users/:id`.
 
-| VERB | Route | Description | Details
+| VERB | Route | Auth Role | Details
 |---|---|--- | ---
 | GET | /roles| ADMIN | **Get** a list of all the roles | [[link|GET-users-all]]
 | POST | /roles | ADMIN | **Create** a new role  | [[link|GET-users-me]]
