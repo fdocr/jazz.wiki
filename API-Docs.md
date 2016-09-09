@@ -1,19 +1,21 @@
 Documentation tends to be a pain, but it's way worse to try working with an undocumented API. Once cloned, __don't abandon this section.__ You'll thank yourself later :)
 
-### Authentication
+## Authentication
 
-The usage of JSON Web Tokens is handled with [passport-jwt strategy](https://github.com/themikenicholson/passport-jwt). Why this authentication method? Mostly because it's a nice stateless implementation, simplicity & personal stubbornness maybe. I enjoy discussing this subject, email or ping [@fdoxyz](https://twitter.com/fdoxyz) :)
+The usage of JSON Web Tokens is handled with [passport-jwt strategy](https://github.com/themikenicholson/passport-jwt). Why this authentication method? Mostly because it's a nice stateless implementation, simplicity & personal stubbornness maybe. I enjoy discussing this subject, email or reach out to [@fdoxyz](https://twitter.com/fdoxyz)
 
-### How-to
+Access control is managed with roles in the DB. That logic is handled by middleware in `config/passport.js` and is intended to be as decoupled as possible from the rest of the code. An authorization header with the token is required for endpoints with non 'PUBLIC' access control rules. Example: `Authorization: JWT eyJ0e...eUfwsSw`.
 
-Access control is managed with roles in the DB. That logic is handled by middleware in `config/passport.js` and is intended to be as decoupled as possible from the rest of the code. An authorization header including the token is required for endpoints with non 'PUBLIC' roles. Example: `Authorization: JWT eyJ0e...eUfwsSw`.
+## How it works
 
-USER is the default role users will receive after registering. No database lookup is made if the JWT is valid for this endpoints. For __superuser__ (ADMIN) or other role based restrictions the middleware handles the database verification. `req.user` will contain the decoded user from the database in case a lookup was made.
+'USER' is the default role and is set to users when they are first registered. __No database lookup is made if a valid JWT is included for 'USER' endpoints__.
+
+For __superuser__ ('ADMIN') or other role based restrictions that require a higher level of verification (besides knowing that the user exists or existed recently enough) the middleware makes a database verification. In these cases the decoded user from the database will be set in `req.user`, as in other familiar PassportJS strategies.
 
 __First revision notes:__
 
-* Registration steps will be updated, it's obvious that leaving this endpoint open would be dumb.
-* The first time setting up you won't be able to register an admin role. You will need to remove the superuser middleware restriction on `PUT /users/:id` to update at least one user as ADMIN (remember to secure it back afterwards).
+* Considering modifications on registration process (open endpoints, red flag).
+* The first time setting up you won't be able to register a user with admin role. Remove the superuser middleware restriction on `PUT /users/:id` to update at least one user as ADMIN and __remember to secure it back afterwards__.
 
 ***
 
@@ -43,6 +45,6 @@ __Note:__ To assign roles use `PUT /users/:id`.
 
 | VERB | Route | Auth Role | Description | Details
 |---|---|--- | --- | ---
-| GET | /roles| ADMIN | **Get** a list of all the roles | [[link|GET-users-all]]
-| POST | /roles | ADMIN | **Create** a new role  | [[link|GET-users-me]]
-| DELETE | /roles/:name | ADMIN | **Destroy** a role | [[link|GET-users-:id]]
+| GET | /roles| ADMIN | **Get** a list of all the roles | [[link|GET-roles]]
+| POST | /roles | ADMIN | **Create** a new role  | [[link|POST-roles]]
+| DELETE | /roles/:name | ADMIN | **Destroy** a role | [[link|DELETE-roles-:name]]
